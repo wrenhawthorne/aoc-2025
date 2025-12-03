@@ -3,7 +3,7 @@ class Safe:
         self.clicks_counter = 0
         self.position = 50
 
-    def rotate_dial(self, rotations):
+    def rotate_dial(self, rotations: list) -> int:
         for rotation in rotations:
             direction = rotation[0]
             rotation = int(rotation[1:])
@@ -22,23 +22,20 @@ class Safe:
         return self.clicks_counter
     
 class RotatorTranslator:
-    def __init__(self):
-        self.rotations = []
+    @staticmethod
+    def convert_str_to_list(rotations_str: str) -> list:
+        rotations = []
 
-    def convert_txt_to_str(self, filepath):
-        with open(filepath, "r") as f:
-            return f.read()
-
-    def convert_str_to_list(self, rotations_str):
-        self.rotations = rotations_str.splitlines()
-        return self.rotations
+        rotations = rotations_str.splitlines()
+        return rotations
     
 def main():
-    converter = RotatorTranslator()
     safe = Safe()
 
-    input_str = converter.convert_txt_to_str('day_1/input.txt')
-    input_list = converter.convert_str_to_list(input_str)
+    with open('day_1/input.txt', 'r') as f:
+        rotations_str = f.read()
+
+    input_list = RotatorTranslator.convert_str_to_list(rotations_str)
     safe.rotate_dial(input_list)
     print(safe.get_clicks())
 
