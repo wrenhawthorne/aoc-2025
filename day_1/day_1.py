@@ -3,4 +3,4 @@ def rotate_dial(rotation):
 
     if rotation[0] == 'L':
         return starting_value - int(rotation[1:])
-    return 51
+    return starting_value + int(rotation[1:])
