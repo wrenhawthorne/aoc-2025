@@ -14,4 +14,7 @@ class Safe:
             else:
                 position = (position + rotation) % 100
 
+            if position == 0:
+                self.clicks_counter += 1
+
         return position
