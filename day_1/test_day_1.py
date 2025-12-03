@@ -22,3 +22,9 @@ class TestRotateDial:
         output = rotate_dial(input)
         expected = 70
         assert output == expected
+
+    def test_multiple_turns(self):
+        input = ['L1', 'L2', 'L3']
+        output = rotate_dial(input)
+        expected = 46
+        assert output == expected
