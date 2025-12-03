@@ -8,6 +8,7 @@ class TestRotateDial:
         expected = 49
         assert safe.rotate_dial(input) == expected
 
+        safe = Safe()
         input = ['L20']
         expected = 30
         assert safe.rotate_dial(input) == expected
@@ -18,6 +19,7 @@ class TestRotateDial:
         expected = 51
         assert safe.rotate_dial(input) == expected
 
+        safe = Safe()
         input = ['R20']
         expected = 70
         assert safe.rotate_dial(input) == expected

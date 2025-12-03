@@ -1,23 +1,22 @@
 class Safe:
     def __init__(self):
         self.clicks_counter = 0
+        self.position = 50
 
     def rotate_dial(self, rotations):
-        position = 50
-
         for rotation in rotations:
             direction = rotation[0]
             rotation = int(rotation[1:])
             
             if direction == 'L':
-                position = (position - rotation) % 100
+                self.position = (self.position - rotation) % 100
             else:
-                position = (position + rotation) % 100
+                self.position = (self.position + rotation) % 100
 
-            if position == 0:
+            if self.position == 0:
                 self.clicks_counter += 1
 
-        return position
+        return self.position
     
     def get_clicks(self):
         return self.clicks_counter
