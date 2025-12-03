@@ -44,5 +44,11 @@ class TestRotateDial:
         input = ['L10', 'R5', 'R20', 'L5']
         output = safe.rotate_dial(input)
         expected = 60
+        assert output == expected
 
+    def test_move_past_zero_loops_to_99(self):
+        safe = Safe()
+        input = ['L51']
+        output = safe.rotate_dial(input)
+        expected = 99
         assert output == expected
