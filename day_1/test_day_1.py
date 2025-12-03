@@ -60,9 +60,9 @@ class TestRotateDial:
         expected = 1
         assert output == expected
 
-    def test_add_click_when_moving_below_zero(self):
+    def test_add_click_when_position_is_zero(self):
         safe = Safe()
-        input = ['L51']
+        input = ['L50']
         safe.rotate_dial(input)
         output = safe.clicks_counter
         expected = 1
