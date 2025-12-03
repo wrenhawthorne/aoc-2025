@@ -20,5 +20,13 @@ class Safe:
         return position
     
 class RotatorTranslator:
-    def convert_rotations_to_list(self, rotations_txt):
-        return rotations_txt.splitlines()
+    def __init__(self):
+        self.rotations = []
+
+    def convert_txt_to_str(self, filepath):
+        with open(filepath, "r") as f:
+            return f.read()
+
+    def convert_str_to_list(self, rotations_str):
+        self.rotations = rotations_str.splitlines()
+        return self.rotations

@@ -64,6 +64,12 @@ class TestTransformInput:
             ('L30', ['L30']), 
             ('L68\nL30', ['L68', 'L30'])
             ])
-    def test_converts_rotation_into_list(self, test_input, expected):
+    def test_converts_rotations_str_into_list(self, test_input, expected):
         converter = RotatorTranslator()
-        assert converter.convert_rotations_to_list(test_input) == expected
+        assert converter.convert_str_to_list(test_input) == expected
+
+    def test_converts_rotations_txt_into_str(self):
+        test_filepath = 'day_1/test_input.txt'
+        converter = RotatorTranslator()
+        test_str = 'L68\nL30\nR48\nL5\nR60'
+        assert converter.convert_txt_to_str(test_filepath) == test_str
