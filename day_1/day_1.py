@@ -1,2 +1,4 @@
 def rotate_dial(rotation):
-    return 50 - int(rotation[1:])
+    starting_value = 50
+    
+    return starting_value - int(rotation[1:])
