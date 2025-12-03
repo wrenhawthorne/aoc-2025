@@ -5,6 +5,6 @@ def rotate_dial(rotations):
         if rotation[0] == 'L':
             current_position -= int(rotation[1:])
         else:
-            current_position + int(rotation[1:])
+            current_position += int(rotation[1:])
 
     return current_position
