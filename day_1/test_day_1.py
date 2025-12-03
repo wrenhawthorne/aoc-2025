@@ -64,6 +64,6 @@ class TestRotateDial:
         safe = Safe()
         input = ['L51']
         safe.rotate_dial(input)
-        output = safe.click_counter
+        output = safe.clicks_counter
         expected = 1
         assert output == expected
