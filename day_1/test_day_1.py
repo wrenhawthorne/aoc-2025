@@ -1,3 +1,8 @@
+from day_1 import rotate_dial
+
 class TestRotateDial:
-    def test_single_left_turn_decrements_position(self):
-        assert rotate_dial('L1') == 49
+    def test_left_turn_decrements_position(self):
+        input = 'L1'
+        output = rotate_dial(input)
+        expected = 49
+        assert output == expected
