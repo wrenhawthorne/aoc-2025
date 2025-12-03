@@ -1,6 +1,10 @@
-def rotate_dial(rotation):
-    starting_value = 50
+def rotate_dial(rotations):
+    current_position = 50
 
-    if rotation[0] == 'L':
-        return starting_value - int(rotation[1:])
-    return starting_value + int(rotation[1:])
+    for rotation in rotations:
+        if rotation[0] == 'L':
+            current_position -= int(rotation[1:])
+        else:
+            current_position + int(rotation[1:])
+
+    return current_position
