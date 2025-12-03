@@ -64,6 +64,6 @@ class TestTransformInput:
             ('L30', ['L30']), 
             ('L68\nL30', ['L68', 'L30'])
             ])
-    def test_convert_single_rotation_into_list(self, test_input, expected):
+    def test_converts_rotation_into_list(self, test_input, expected):
         converter = RotatorTranslator()
         assert converter.convert_rotations_to_list(test_input) == expected

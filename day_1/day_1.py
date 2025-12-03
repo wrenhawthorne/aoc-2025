@@ -21,6 +21,4 @@ class Safe:
     
 class RotatorTranslator:
     def convert_rotations_to_list(self, rotations_txt):
-        if rotations_txt == 'L68':
-            return ['L68']
-        return ['L30']
+        return rotations_txt.splitlines()
