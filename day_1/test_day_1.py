@@ -11,3 +11,9 @@ class TestRotateDial:
         output = rotate_dial(input)
         expected = 30
         assert output == expected
+
+    def test_right_turn_increments_position(self):
+        input = 'R1'
+        output = rotate_dial(input)
+        expected = 51
+        assert output == expected
