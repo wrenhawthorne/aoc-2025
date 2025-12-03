@@ -57,3 +57,10 @@ class TestRotateDial:
         safe = Safe()
         safe.rotate_dial(test_input)
         assert safe.clicks_counter == expected
+
+class TestTransformInput:
+    def test_convert_rotations_into_list(self):
+        converter = RotatorTranslator()
+        test_txt = "L68\nL30\nR48"
+        expected = ['L68', 'L30', 'R48']
+        assert converter.convert_rotations_to_list(test_txt) == expected
