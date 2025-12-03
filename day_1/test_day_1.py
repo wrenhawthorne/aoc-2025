@@ -59,8 +59,11 @@ class TestRotateDial:
         assert safe.clicks_counter == expected
 
 class TestTransformInput:
-    def test_convert_single_rotation_into_list(self):
+    @pytest.mark.parametrize("test_input,expected", [
+            ('L68', ['L68']), 
+            ('L30', ['L30']), 
+            ('L68\nL30', ['L68', 'L30'])
+            ])
+    def test_convert_single_rotation_into_list(self, test_input, expected):
         converter = RotatorTranslator()
-        test_txt = "L68"
-        expected = ['L68']
-        assert converter.convert_rotations_to_list(test_txt) == expected
+        assert converter.convert_rotations_to_list(test_input) == expected

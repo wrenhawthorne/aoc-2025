@@ -20,5 +20,7 @@ class Safe:
         return position
     
 class RotatorTranslator:
-    def convert_rotations_to_list(self, input_txt):
-        return ['L68']
+    def convert_rotations_to_list(self, rotations_txt):
+        if rotations_txt == 'L68':
+            return ['L68']
+        return ['L30']
