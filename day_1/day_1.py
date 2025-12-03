@@ -3,9 +3,12 @@ class Safe:
         current_position = 50
 
         for rotation in rotations:
-            if rotation[0] == 'L':
-                current_position -= int(rotation[1:])
+            direction = rotation[0]
+            rotation = int(rotation[1:])
+            
+            if direction == 'L':
+                current_position = (current_position - rotation) % 100
             else:
-                current_position += int(rotation[1:])
+                current_position += rotation
 
         return current_position
