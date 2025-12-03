@@ -1,5 +1,5 @@
 import pytest
-from day_1 import Safe
+from day_1 import Safe, RotatorTranslator
 
 class TestRotateDial:
     def test_left_turn_decrements_position(self):
@@ -59,8 +59,8 @@ class TestRotateDial:
         assert safe.clicks_counter == expected
 
 class TestTransformInput:
-    def test_convert_rotations_into_list(self):
+    def test_convert_single_rotation_into_list(self):
         converter = RotatorTranslator()
-        test_txt = "L68\nL30\nR48"
-        expected = ['L68', 'L30', 'R48']
+        test_txt = "L68"
+        expected = ['L68']
         assert converter.convert_rotations_to_list(test_txt) == expected

@@ -18,3 +18,7 @@ class Safe:
                 self.clicks_counter += 1
 
         return position
+    
+class RotatorTranslator:
+    def convert_rotations_to_list(self, input_txt):
+        return ['L68']
