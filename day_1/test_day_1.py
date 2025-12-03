@@ -17,3 +17,8 @@ class TestRotateDial:
         output = rotate_dial(input)
         expected = 51
         assert output == expected
+
+        input = 'R20'
+        output = rotate_dial(input)
+        expected = 70
+        assert output == expected
