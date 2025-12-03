@@ -33,3 +33,15 @@ class RotatorTranslator:
     def convert_str_to_list(self, rotations_str):
         self.rotations = rotations_str.splitlines()
         return self.rotations
+    
+def main():
+    converter = RotatorTranslator()
+    safe = Safe()
+
+    input_str = converter.convert_txt_to_str('day_1/input.txt')
+    input_list = converter.convert_str_to_list(input_str)
+    safe.rotate_dial(input_list)
+    print(safe.get_clicks())
+
+if __name__=="__main__":
+    main()
