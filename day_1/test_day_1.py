@@ -56,7 +56,7 @@ class TestRotateDial:
     def test_add_click_when_position_is_zero(self, test_input, expected):
         safe = Safe()
         safe.rotate_dial(test_input)
-        assert safe.clicks_counter == expected
+        assert safe.get_clicks() == expected
 
 class TestTransformInput:
     @pytest.mark.parametrize("test_input,expected", [

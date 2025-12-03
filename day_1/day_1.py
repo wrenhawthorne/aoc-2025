@@ -19,6 +19,9 @@ class Safe:
 
         return position
     
+    def get_clicks(self):
+        return self.clicks_counter
+    
 class RotatorTranslator:
     def __init__(self):
         self.rotations = []
