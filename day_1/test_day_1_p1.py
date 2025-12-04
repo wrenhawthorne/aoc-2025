@@ -1,5 +1,5 @@
 import pytest
-from day_1 import Safe, RotatorTranslator
+from day_1_p1 import Safe, RotatorTranslator
 
 class TestRotateDial:
     def test_left_turn_decrements_position(self):
