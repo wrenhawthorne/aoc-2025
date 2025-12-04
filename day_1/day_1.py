@@ -3,7 +3,7 @@ class Safe:
         self.clicks_counter = 0
         self.position = 50
 
-    def rotate_dial(self, rotations: list) -> int:
+    def rotate_dial(self, rotations: list[str]) -> int:
         for rotation in rotations:
             direction = rotation[0]
             rotation = int(rotation[1:])
@@ -23,7 +23,7 @@ class Safe:
     
 class RotatorTranslator:
     @staticmethod
-    def convert_str_to_list(rotations_str: str) -> list:
+    def convert_str_to_list(rotations_str: str) -> list[str]:
         rotations = []
 
         rotations = rotations_str.splitlines()
@@ -37,7 +37,7 @@ def main():
 
     input_list = RotatorTranslator.convert_str_to_list(rotations_str)
     safe.rotate_dial(input_list)
-    print(safe.get_clicks())
+    print(f'The password is {safe.get_clicks()}!')
 
 if __name__=="__main__":
     main()
