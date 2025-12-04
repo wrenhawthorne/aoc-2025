@@ -23,19 +23,18 @@ class Safe:
     
 class RotatorTranslator:
     @staticmethod
-    def convert_str_to_list(rotations_str: str) -> list[str]:
+    def parse_instructions(filepath: str) -> list[str]:
         rotations = []
+
+        with open(filepath, 'r') as f:
+            rotations_str = f.read()
 
         rotations = rotations_str.splitlines()
         return rotations
     
 def main():
     safe = Safe()
-
-    with open('day_1/input.txt', 'r') as f:
-        rotations_str = f.read()
-
-    input_list = RotatorTranslator.convert_str_to_list(rotations_str)
+    input_list = RotatorTranslator.parse_instructions('day_1/input.txt')
     safe.rotate_dial(input_list)
     print(f'The password is {safe.get_clicks()}!')
 
